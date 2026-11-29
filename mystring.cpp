@@ -108,4 +108,27 @@ char mystring::at(int index)
     return str[index];
 }
 
+bool mystring::operator==(const mystring& other) const
+{
+    return strcmp(str, other.str) == 0;
+}
 
+bool mystring::operator!=(const mystring& other) const
+{
+    return strcmp(str, other.str) != 0;
+}
+
+std::strong_ordering mystring::operator<=>(const mystring& other) const
+{
+    return strcmp(str, other.str) <=> 0;
+}
+
+char& mystring::operator[](int index)
+{
+    return str[index];
+}
+
+const char& mystring::operator[](int index) const
+{
+    return str[index];
+}
