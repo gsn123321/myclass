@@ -3,20 +3,28 @@
 
 int main()
 {
-    mystring s1("Hello");
+    mystring s1("Hello World");
 
-    std::cout << "string: " << s1.c_str() << "\n";
+    std::cout << "String: " << s1.c_str() << "\n";
 
-    std::cout << "length: " << s1.len() << "\n";
+    std::cout << "Length: " << s1.len() << "\n";
 
-    std::cout << "is empty: " << s1.isEmpty() << "\n";
+    std::cout << "Is empty: " << s1.isEmpty() << "\n";
 
     s1.reverse();
+    std::cout << "Reverse: " << s1.c_str() << "\n";
 
-    std::cout << "reverse: " << s1.c_str() << "\n";
+    mystring s2("Hello World");
 
-    mystring s2(s1);
+    s2.replace(6, 5, "C++");
+    std::cout << "Replace: " << s2.c_str() << "\n";
 
-    std::cout << "copy: " << s2.c_str() << "\n";
+    std::cout << "Symbol: " << s2.at(1) << "\n";
+
+    mystring s3(s2);
+    std::cout << "Copy: " << s3.c_str() << "\n";
+
+    s2.erase();
+    std::cout << "Erase: " << s2.c_str() << "\n";
 }
 

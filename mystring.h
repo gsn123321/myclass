@@ -14,5 +14,9 @@ public:
     const char* c_str();
     int len();
     void reverse();
+
+    void erase();
+    void replace(int pos, int len, const char* new_str);
+    char at(int index);
 };
 

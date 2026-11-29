@@ -14,15 +14,15 @@ mystring::mystring(const char* text)
     strcpy_s(str, strlen(text) + 1, text);
 }
 
-mystring::~mystring()
-{
-    delete[] str;
-}
-
 mystring::mystring(const mystring& other)
 {
     str = new char[strlen(other.str) + 1];
     strcpy_s(str, strlen(other.str) + 1, other.str);
+}
+
+mystring::~mystring()
+{
+    delete[] str;
 }
 
 bool mystring::isEmpty()
@@ -51,4 +51,61 @@ void mystring::reverse()
         str[size - 1 - i] = temp;
     }
 }
+
+void mystring::erase()
+{
+    delete[] str;
+
+    str = new char[1];
+    str[0] = '\0';
+}
+
+void mystring::replace(int pos, int len, const char* new_str)
+{
+    int oldSize = strlen(str);
+    int newSize = strlen(new_str);
+
+    if (pos < 0 || pos > oldSize || len < 0)
+    {
+        return;
+    }
+
+    if (pos + len > oldSize)
+    {
+        len = oldSize - pos;
+    }
+
+    char* temp = new char[oldSize - len + newSize + 1];
+
+    for (int i = 0; i < pos; ++i)
+    {
+        temp[i] = str[i];
+    }
+
+    for (int i = 0; i < newSize; ++i)
+    {
+        temp[pos + i] = new_str[i];
+    }
+
+    for (int i = pos + len; i < oldSize; ++i)
+    {
+        temp[pos + newSize + i - pos - len] = str[i];
+    }
+
+    temp[oldSize - len + newSize] = '\0';
+
+    delete[] str;
+    str = temp;
+}
+
+char mystring::at(int index)
+{
+    if (index < 0 || index >= len())
+    {
+        return '\0';
+    }
+
+    return str[index];
+}
+
 
